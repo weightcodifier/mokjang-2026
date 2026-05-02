@@ -262,6 +262,60 @@
 </head>
 <body>
 
+<!-- ========== PASSWORD GATE ========== -->
+<div id="pw-gate" style="
+  position:fixed; inset:0; z-index:9999;
+  background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 50%,#db2777 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Noto Sans KR',sans-serif;
+">
+  <div style="
+    background:#fff; border-radius:24px;
+    padding:44px 40px; width:100%; max-width:380px;
+    text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.25);
+    margin:20px;
+  ">
+    <div style="font-size:44px; margin-bottom:12px;">🙏</div>
+    <h2 style="font-size:20px; font-weight:900; color:#1e293b; margin-bottom:6px;">권혜연 목장 리포트</h2>
+    <p style="font-size:13px; color:#64748b; margin-bottom:28px;">목장 멤버 전용 페이지입니다.<br>비밀번호를 입력해주세요.</p>
+    <input id="pw-input" type="password" placeholder="비밀번호 입력" style="
+      width:100%; padding:14px 18px; border-radius:12px;
+      border:2px solid #e2e8f0; font-size:15px;
+      font-family:'Noto Sans KR',sans-serif;
+      outline:none; text-align:center;
+      transition:border-color .2s;
+      box-sizing:border-box;
+    " onkeydown="if(event.key==='Enter') checkPw()">
+    <div id="pw-err" style="color:#ef4444; font-size:12px; min-height:18px; margin:8px 0 4px;"></div>
+    <button onclick="checkPw()" style="
+      width:100%; padding:14px; border-radius:12px;
+      background:linear-gradient(135deg,#6366f1,#8b5cf6);
+      color:#fff; font-size:15px; font-weight:700;
+      border:none; cursor:pointer;
+      font-family:'Noto Sans KR',sans-serif;
+    ">입장하기</button>
+  </div>
+</div>
+<script>
+  document.getElementById('pw-input').addEventListener('focus', function(){
+    this.style.borderColor='#6366f1';
+  });
+  document.getElementById('pw-input').addEventListener('blur', function(){
+    this.style.borderColor='#e2e8f0';
+  });
+  function checkPw() {
+    const val = document.getElementById('pw-input').value;
+    const err = document.getElementById('pw-err');
+    if (val === '202605') {
+      document.getElementById('pw-gate').style.display = 'none';
+    } else {
+      err.textContent = '비밀번호가 틀렸어요 😢';
+      document.getElementById('pw-input').value = '';
+      document.getElementById('pw-input').focus();
+    }
+  }
+</script>
+
 <!-- ========== HERO ========== -->
 <div class="hero">
   <div class="hero-badge">📊 데이터 기반 목장 리포트</div>
